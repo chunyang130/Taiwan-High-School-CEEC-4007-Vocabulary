@@ -236,6 +236,161 @@ code{background:#0b1124;border:1px solid var(--line);padding:1px 6px;border-radi
 .list-row{flex-wrap:wrap}
 
 .freq{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.75em;font-weight:700;white-space:normal;margin-bottom:6px;color:#4a3a1a;background:#e9dfc4}.freq.hi{background:#c62f17;color:#fff}.freq.mid{background:#ffd76a;color:#4a3000}
+/*FIGHT58*/
+/* 戰鬥：一個畫面放完整場戰鬥，不需捲動 */
+body.fight{overflow:hidden}
+body.fight #app{max-width:none;height:var(--vh,100vh);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.fight .arena{flex:1 1 0;min-height:0;border:0;border-radius:0;padding:0;display:flex;flex-direction:column}
+.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;bottom:-30px;font:italic 700 20px Georgia,serif;color:#fff;opacity:0;animation:mote 14s linear infinite}
+@keyframes mote{10%{opacity:.28}80%{opacity:.14}100%{transform:translate(40px,-420px) rotate(60deg);opacity:0}}
+.fight .b-head{position:relative;z-index:7;margin:0;padding:8px 12px;background:linear-gradient(180deg,rgba(4,8,20,.6),transparent)}
+.b-title{flex:1;min-width:0;text-align:center;font-size:.88em;color:#e6ebff;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fight .b-head .btn.sm{background:rgba(12,18,42,.7)}
+.field{position:relative;z-index:2;flex:1;min-height:0;display:flex;justify-content:space-between;width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+.side{position:relative;display:flex;gap:14px;align-items:flex-end;min-width:0;height:100%;padding-bottom:14px}
+.side.foe{flex-direction:row-reverse}
+.side .plate{align-self:center;margin-bottom:34px}
+.stand{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.stand::before{content:"";position:absolute;left:-12%;right:-12%;bottom:-4px;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),rgba(0,0,0,.25) 60%,transparent 72%);z-index:-1}
+.hero,.mon-sprite{line-height:1.1;user-select:none}
+.fight .hero{font-size:clamp(56px,calc(var(--vh,100vh)*.15),130px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.hero span{display:inline-block;animation:idle 2.6s ease-in-out infinite}
+.hero.warrior{transform:scaleX(-1)}
+.fight .mon-sprite{font-size:clamp(68px,calc(var(--vh,100vh)*.19),170px)}
+.fight .mon-sprite.boss{font-size:clamp(80px,calc(var(--vh,100vh)*.23),210px)}
+@keyframes idle{50%{transform:translateY(-4px) scale(1.02,.98)}}
+.plate{background:rgba(8,13,32,.82);border:1px solid rgba(245,196,81,.55);border-radius:10px;padding:8px 12px;width:230px;max-width:100%;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:left}
+.fight .player-box{display:block;margin-top:0}
+.plate-n{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:800;font-size:.95em;margin-bottom:3px}
+.plate-n small{color:var(--gold);font-weight:700;white-space:nowrap}
+.plate .lbl{display:flex;align-items:center;gap:6px;font-size:.74em;font-weight:700;color:#cfd6ff;line-height:1.5}
+.plate .lbl .bar{flex:1}
+.plate .lbl>span:last-child{min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+.fight .mon-hpbar{max-width:none;margin:3px 0}
+.fight .combo{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-size:1.3em;text-shadow:0 2px 6px #000}
+.fight .combo.big{font-size:1.7em;animation:none}
+.fight .dmg.hurt{bottom:40%}
+
+/* 出招 */
+.hero.lunge-r{animation:lr .45s}.hero.warrior.lunge-r{animation:lrf .45s}
+.hero.hurt{animation:hh .5s .15s}.hero.warrior.hurt{animation:hhf .5s .15s}
+.mon-wrap.lunge-l{animation:ll .45s}
+@keyframes lr{40%{transform:translateX(46px)}}
+@keyframes lrf{0%,100%{transform:scaleX(-1)}40%{transform:translateX(56px) scaleX(-1)}}
+@keyframes ll{45%{transform:translateX(-70px) scale(1.08)}}
+@keyframes hh{30%{transform:translateX(-16px) rotate(-8deg);filter:brightness(2.2)}}
+@keyframes hhf{0%,100%{transform:scaleX(-1)}30%{transform:translateX(-16px) rotate(-8deg) scaleX(-1);filter:brightness(2.2)}}
+.fight .mon-sprite.hit{animation:hit .4s .16s}
+.shot{position:absolute;z-index:4;pointer-events:none}
+.shot.slash{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:9px solid transparent;border-right-color:#fff;border-top-color:#ffe39b;filter:drop-shadow(0 0 10px #ffd76a);opacity:0;animation:slash .42s .12s}
+@keyframes slash{0%{transform:translateX(var(--dx)) rotate(-100deg) scale(.6);opacity:1}100%{transform:translateX(var(--dx)) rotate(80deg) scale(1.15);opacity:0}}
+.shot.orb{width:34px;height:34px;margin-top:-17px;border-radius:50%;background:radial-gradient(circle,#fff,#a98bff 45%,#5a2be0 75%,transparent);box-shadow:0 0 26px 8px rgba(150,110,255,.75);animation:fly .3s ease-in forwards}
+.shot.arrow{width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#baffc9 60%,#fff);box-shadow:0 0 12px #7dffa1;animation:fly .24s ease-in forwards}
+@keyframes fly{95%{opacity:1}100%{transform:translateX(var(--dx));opacity:0}}
+.shot.big{filter:drop-shadow(0 0 18px #ffb020) saturate(1.5)}
+.bolt{position:absolute;top:0;width:90px;margin-left:-45px;z-index:4;pointer-events:none;background:linear-gradient(180deg,#fff,#ffe45c);clip-path:polygon(55% 0,78% 0,56% 38%,82% 38%,38% 100%,50% 54%,24% 54%);filter:drop-shadow(0 0 20px #ffe45c);animation:bolt .55s forwards}
+@keyframes bolt{0%,30%,55%{opacity:1}20%,42%{opacity:.15}100%{opacity:0}}
+
+/* 指令視窗 */
+.deck{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:10px;width:100%;max-width:1100px;margin:0 auto;padding:10px 12px 12px;position:relative;z-index:5}
+.noskill .deck{grid-template-columns:minmax(0,1fr)}
+.fight #qzone{min-width:0;display:flex}
+.fight .q-card{flex:1;min-width:0;min-height:256px;max-height:calc(var(--vh,100vh)*.62);margin:0;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#1b2654,#111938);color:var(--txt);border:2px solid var(--gold);border-radius:14px;box-shadow:inset 0 0 0 3px #0d1430,0 -6px 24px rgba(0,0,0,.4)}
+.q-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;flex:none}
+.fight .q-type,.fight .freq{margin:0}
+.fight .q-type{background:#0b1124;color:#cfd6ff;border:1px solid var(--line)}
+.fight .freq{background:#2b3768;color:#cfd6ff}.fight .freq.hi{background:#d63a1f;color:#fff}.fight .freq.mid{background:#ffd76a;color:#4a3000}
+.fight .q-en{min-height:1.5em;overflow:auto;line-height:1.5}
+.fight .q-en[data-long]{font-size:1em}
+.fight .q-en b,.fight .q-zh{color:var(--gold)!important}
+.fight .q-hint,.fight .q-card .mut{color:#b4bfec!important}
+.fight .q-hint{margin-top:4px;flex:none}
+.fight .letters{color:var(--gold2);margin-top:4px}
+.fight .q-card .say{background:#2f3d78;border:1px solid #4a5aa3}
+.fight .opts{margin-top:auto;padding-top:10px;gap:8px;flex:none}
+.fight .opt{position:relative;background:#0c1330;color:#f2f4ff;border:1px solid #42529a;border-radius:10px;padding:9px 10px 9px 30px;min-height:46px;text-align:left}
+.fight .opt .k{position:absolute;left:11px;top:50%;transform:translateY(-50%);margin:0;color:var(--gold);font-size:.75em}
+.fight .opt:hover:not(:disabled),.fight .opt:focus-visible{background:#2a3672;border-color:var(--gold);outline:none}
+.fight .opt.ok{background:#14532f;border-color:#3ccf7a}
+.fight .opt.ng{background:#5b1f2a;border-color:#ff6b6b}
+.fight .spell-row{margin-top:auto;padding-top:10px;flex:none}
+.fight .spell-row input{min-width:0;background:#0b1124;color:#fff;border-color:#42529a}
+.fight .spell-row input.ok{background:#14532f}.fight .spell-row input.ng{background:#5b1f2a}
+/* 解說蓋在指令視窗上，怪物一直看得到 */
+.fight #fb:not(:empty){position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#1b2654,#111938);animation:fbin .25s .55s both}
+@keyframes fbin{0%{opacity:0;transform:translateY(14px);pointer-events:none}100%{opacity:1;transform:none;pointer-events:auto}}
+.fight .fb{flex:1;min-height:0;overflow:auto;margin:0;padding:0 0 0 12px;border:0;border-left:4px solid var(--ok);border-radius:0;background:none!important;color:var(--txt)}
+.fight .fb.ng{border-left-color:var(--ng)}
+.fight .next-btn{margin:0;flex:none}
+
+/* 技能列 */
+.fight .skills{margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px}
+.noskill .skills{display:none!important}
+.fight .skill{position:relative;flex:1 1 0;min-width:0;min-height:52px;flex-direction:row;gap:9px;padding:6px 10px;text-align:left;border-radius:12px;background:linear-gradient(180deg,#24306a,#161f45);border:1px solid #42529a;transition:.15s}
+.fight .skill .s-emo{font-size:1.6em;line-height:1}
+.s-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.s-txt b{font-size:1.05em}.s-txt small{color:#b4bfec;font-size:.84em}
+.fight .skill .s-cost{align-self:flex-start;font-weight:700;color:#8cc8ff;white-space:nowrap;margin-right:20px}
+.skill kbd{position:absolute;right:7px;top:6px;font:700 11px/16px Consolas,monospace;width:16px;text-align:center;border-radius:4px;background:#0b1124;color:#b4bfec}
+.fight .skill.ready{border-color:var(--gold);box-shadow:0 0 12px rgba(245,196,81,.28)}
+.fight .skill.ready:hover{transform:translateY(-1px);background:linear-gradient(180deg,#33428a,#1f2b5c)}
+.fight .skill:disabled{opacity:1;filter:saturate(.35) brightness(.72)}
+.fight .skill.armed:disabled{filter:none;border-color:#ffe45c;box-shadow:0 0 18px rgba(255,228,92,.7)}
+.pots{display:flex;gap:8px;flex:none}
+.fight .skill.pot{min-height:40px;justify-content:center;gap:4px;padding:4px}
+.fight .skill.pot .s-emo{font-size:1.25em}.fight .skill.pot .s-cost{margin:0;align-self:center;color:#dfe5ff}
+
+.fight .dmg:not(.hurt):not(.heal){left:auto;right:calc(50% - min(50%,550px) + 200px);top:22%}
+@media (max-width:760px),(orientation:portrait){
+  .field{padding:0 10px;max-width:760px}
+  .side,.side.foe{flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:12px;width:47%}
+  .side .plate{align-self:center;margin:0;width:100%;max-width:250px;padding:5px 8px}
+  .plate-n{font-size:.84em}.plate .lbl>span:last-child{min-width:48px}
+  .fight .hero{font-size:clamp(42px,calc((var(--vh,100vh) - 440px)*.26),130px)}
+  .fight .mon-sprite{font-size:clamp(48px,calc((var(--vh,100vh) - 440px)*.33),170px)}
+  .fight .mon-sprite.boss{font-size:clamp(56px,calc((var(--vh,100vh) - 440px)*.4),200px)}
+  .fight .combo{top:2%}
+  .fight .dmg:not(.hurt):not(.heal){right:6%;top:40%}
+}
+@media (max-width:760px){
+  .deck{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+  .fight .q-card{max-height:calc(var(--vh,100vh) - 292px);padding:10px 12px}
+  .fight .q-en[data-long]{font-size:.95em;line-height:1.42}
+  .fight .opts{grid-template-columns:1fr 1fr}
+  .fight .opt{font-size:.98em;padding-right:6px;line-height:1.3}
+  .fight .letters{font-size:1.15em;letter-spacing:.12em}
+  .fight .skills{flex-direction:row;gap:6px}
+  .fight .skill{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:5px 2px;text-align:center;min-height:58px}
+  .fight .skill .s-emo{font-size:1.3em}
+  .s-txt small,.skill kbd{display:none}.s-txt{flex:none}.s-txt b{font-size:.92em}
+  .fight .skill .s-cost{align-self:center;margin:0;font-size:.78em}
+  .pots{gap:4px}.fight .skill.pot{min-width:38px;padding:4px 6px}
+}
+/* 大螢幕放大 */
+@media (min-width:1280px) and (min-height:760px){
+  .fight #app{font-size:19px}
+  .field,.deck{max-width:1320px}.deck{grid-template-columns:minmax(0,1fr) 290px;padding-bottom:20px}
+  .side .plate{width:290px;align-self:flex-end;margin-bottom:120px}
+  .fight .opt{min-height:56px;padding-left:36px}.fight .q-card{min-height:320px;padding:16px 20px}.fight #fb:not(:empty){padding:16px 20px}
+  .fight .mon-sprite{font-size:200px}.fight .mon-sprite.boss{font-size:240px}.fight .hero{font-size:150px}
+}
+/* 手機鍵盤彈出或畫面很矮 */
+.kb.fight .field{padding-top:0}.kb.fight .stand{display:none}.kb.fight .skills{display:none}.kb.fight .deck{grid-template-columns:minmax(0,1fr)}
+.kb.fight .q-card{min-height:0;max-height:none}.kb.fight .motes,.kb.fight .b-head{display:none}
+.kb.fight .side{justify-content:center;padding:6px 0}.kb.fight .side .plate{align-self:center;margin:0;flex:none}
+@media (max-height:430px) and (min-width:600px){
+  .kb.fight .arena{min-height:104px}.kb.fight .b-head{display:flex;position:absolute;left:0;right:0;top:0;padding:4px 8px}.b-title{visibility:hidden}
+  .kb.fight .field{max-width:none;padding:0 110px}
+  .kb.fight .side,.kb.fight .side.foe{align-items:center;padding:0;gap:8px;width:auto;flex-direction:row}.kb.fight .side.foe{flex-direction:row-reverse}
+  .kb.fight .side .plate{width:170px;flex:none;padding:4px 8px}.kb.fight .stand{display:flex}.kb.fight .hero{font-size:44px}.kb.fight .mon-sprite,.kb.fight .mon-sprite.boss{font-size:58px}
+  .kb.fight .skills{display:flex;gap:5px}.kb.fight .deck{grid-template-columns:minmax(0,1fr) 200px;padding:6px 8px}
+  .kb.fight .skill{min-height:0;padding:3px 8px}.kb.fight .skill.pot{min-height:32px}.kb.fight .s-txt small,.kb.fight .skill kbd{display:none}.kb.fight .skill .s-cost{align-self:center;margin:0}
+  .kb.fight .q-card{max-height:calc(var(--vh) - 116px);padding:8px 12px}.kb.fight .q-head{margin-bottom:3px}.kb.fight .q-big{font-size:1.5em}.kb.fight .opt{min-height:40px;padding-top:6px;padding-bottom:6px}.kb.fight .opts,.kb.fight .spell-row{padding-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.motes{display:none}.hero span,.fight .mon-sprite{animation:none}}
+.noskill .fb>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 12px}
 
 </style>
 </head>
@@ -737,7 +892,7 @@ function toast(html) {
   const box = $('#toast'); while (box.children.length >= 3) box.firstChild.remove(); const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = html; box.appendChild(d);
   setTimeout(() => d.remove(), 3200);
 }
-function setScreen(html) { $('#app').innerHTML = html; window.scrollTo(0, 0); }
+function setScreen(html) { document.body.classList.remove('fight', 'noskill'); $('#app').innerHTML = html; window.scrollTo(0, 0); }
 function openModal(html) { $('#modal').innerHTML = '<div class="modal-box"><button class="x" onclick="closeModal()">✕</button>' + html + '</div>'; $('#modal').classList.remove('hidden'); }
 function closeModal() { $('#modal').classList.add('hidden'); $('#modal').innerHTML = ''; }
 document.addEventListener('click', e => { if (e.target && e.target.id === 'modal') closeModal(); });
@@ -985,38 +1140,86 @@ function setupMonster() {
   const m = B.mon;
   m.max = B.hits * m.hpUnit; m.hp = m.max;
 }
+const HERO_FX = { warrior: 'slash', mage: 'orb', ranger: 'arrow' };
+function sceneKind() {
+  if (B.mode === 'stage') return ({ r1: 'village', r2: 'forest', r3: 'fort', r4: 'sky' })[B.rid] || 'wild';
+  return ({ tower: 'sky', purify: 'forest', exam: 'fort', drill: 'fort' })[B.mode] || 'wild';
+}
+// 場景剪影（SVG 直接畫，不需圖檔）
+function sceneSVG(kind) {
+  const f = (d, o, c) => `<path d="${d}" fill="${c || '#071021'}" opacity="${o}"/>`;
+  const pine = (x, y, h, o) => f(`M${x} ${y - h}l${h * .2} ${h * .36}h-${h * .09}l${h * .17} ${h * .3}h-${h * .1}l${h * .16} ${h * .34}h-${h * .68}l${h * .16} -${h * .34}h-${h * .1}l${h * .17} -${h * .3}h-${h * .09}z`, o);
+  const house = (x, y, k, o) => f(`M${x} ${y}v-${34 * k}l${30 * k} -${26 * k}l${30 * k} ${26 * k}v${34 * k}z`, o) + `<rect x="${x + 12 * k}" y="${y - 26 * k}" width="${11 * k}" height="${12 * k}" fill="#ffd98a" opacity=".85"/><rect x="${x + 36 * k}" y="${y - 26 * k}" width="${11 * k}" height="${12 * k}" fill="#ffd98a" opacity=".6"/>`;
+  const stars = n => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 197) % 1200}" cy="${(i * 71) % 210}" r="${1 + i % 3 * .6}" fill="#fff" opacity="${.3 + i % 4 * .15}"/>`).join('');
+  const ground = '<path d="M0 316Q300 292 600 308T1200 300V420H0z" fill="#050b18" opacity=".42"/><path d="M0 346Q340 326 700 344T1200 336V420H0z" fill="#050b18" opacity=".4"/>';
+  let a = '';
+  if (kind === 'village') a = '<circle cx="860" cy="120" r="150" fill="#ffe9a8" opacity=".14"/><circle cx="860" cy="120" r="62" fill="#fff0bf" opacity=".85"/>' + f('M0 270Q180 180 360 250T740 220T1200 250V420H0z', .22) + f('M0 300Q240 230 520 282T1200 262V420H0z', .28) + house(470, 296, 1.1, .55) + house(560, 300, .85, .5) + house(1040, 290, 1, .5) + pine(420, 304, 74, .5) + pine(650, 306, 60, .45) + pine(1010, 296, 66, .45);
+  else if (kind === 'forest') a = '<circle cx="640" cy="90" r="46" fill="#e8ffe0" opacity=".5"/><circle cx="640" cy="90" r="110" fill="#e8ffe0" opacity=".1"/>' + Array.from({ length: 17 }, (_, i) => pine(20 + i * 74, 300, 150 + (i * 53) % 80, .26)).join('') + Array.from({ length: 10 }, (_, i) => pine(-10 + i * 136, 330, 190 + (i * 37) % 70, .4)).join('');
+  else if (kind === 'fort') a = f('M0 280L160 130L290 240L430 100L610 250L760 150L920 260L1060 140L1200 250V420H0z', .28) + f('M430 300v-110h20v-18h16v18h18v-18h16v18h20v36h90v-76h18v-18h16v18h18v-18h16v18h18v76h90v-36h20v-18h16v18h18v-18h16v18h20v110z', .5) + '<rect x="592" y="196" width="16" height="26" fill="#ffcf70" opacity=".9"/><rect x="468" y="222" width="12" height="20" fill="#ffcf70" opacity=".7"/><rect x="826" y="222" width="12" height="20" fill="#ffcf70" opacity=".7"/>';
+  else if (kind === 'sky') a = stars(46) + '<circle cx="270" cy="96" r="44" fill="#f4edff" opacity=".85"/><circle cx="290" cy="86" r="38" fill="#3a2560" opacity=".55"/>' + f('M560 320V120l40 -62l40 62v200z', .55) + [150, 190, 230].map(y => `<rect x="592" y="${y}" width="16" height="22" rx="8" fill="#ffdf8a" opacity=".85"/>`).join('') + '<g fill="#fff" opacity=".12"><ellipse cx="180" cy="270" rx="240" ry="34"/><ellipse cx="980" cy="250" rx="280" ry="38"/><ellipse cx="620" cy="296" rx="330" ry="30"/></g>';
+  else a = '<circle cx="880" cy="110" r="50" fill="#fff" opacity=".35"/>' + f('M0 270L200 170L380 260L560 140L780 260L960 170L1200 270V420H0z', .3) + f('M0 300Q300 250 620 290T1200 276V420H0z', .3);
+  return `<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${a}${ground}</svg><div class="motes" aria-hidden="true">${'aekrsw'.split('').map((c, i) => `<i style="left:${8 + i * 16}%;animation-delay:-${i * 2.3}s">${c}</i>`).join('')}</div>`;
+}
+// 攻擊演出：主角出招、怪物反擊
+function fightFx(ok, big) {
+  const ar = $('#arena'), h = $('#hero'), m = $('#mon'); if (!ar || !h || !m) return;
+  const go = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), 650); };
+  if (!ok) { if (B.mode !== 'exam') { go(m.parentNode, 'lunge-l'); go(h, 'hurt'); } return; }
+  go(h, 'lunge-r');
+  const a = ar.getBoundingClientRect(), p = h.getBoundingClientRect(), q = m.getBoundingClientRect();
+  const d = document.createElement('div'); d.className = 'shot ' + HERO_FX[S.cls] + (big ? ' big' : '');
+  d.style.left = (p.right - a.left) + 'px'; d.style.top = (q.top + q.height / 2 - a.top) + 'px';
+  d.style.setProperty('--dx', (q.left + q.width / 2 - p.right) + 'px'); ar.appendChild(d); setTimeout(() => d.remove(), 620);
+  if (big === 'thunder') { const t = document.createElement('div'); t.className = 'bolt'; t.style.left = (q.left + q.width / 2 - a.left) + 'px'; t.style.height = (q.bottom - a.top) + 'px'; ar.appendChild(t); setTimeout(() => t.remove(), 600); }
+}
 function renderBattle(entrance) {
   const m = B.mon; const c = CLASSES[S.cls];
   if (entrance !== false) { sfx(m.boss ? 'bossIn' : B.mode === 'tower' && B.floor > 1 ? 'floor' : 'encounter'); bgmPlay(m.boss ? 'boss' : 'battle', m.boss ? 1900 : 900); }
   setScreen(`
-  <div class="b-head">
-    <button class="btn sm" onclick="flee()">🏃 ${B.mode === 'tower' ? '結算離開' : '撤退'}</button>
-    <div class="mut" style="text-align:center;flex:1">${esc(B.title)}${B.mode === 'tower' ? '・<b class="gold">第 ' + B.floor + ' 層</b>' : ''}</div>
-    <button class="btn sm" id="musicbtn" onclick="toggleMusic()" title="背景音樂開關">${setting('bgm', true) ? '🎵' : '🔇'}</button>
-    <span class="pill" id="b-count">第 ${B.answered + 1} 題</span>
-  </div>
   <div class="arena ${m.boss ? 'boss-in' : 'mon-in'}" id="arena" style="background:${B.bg}">
-    <div class="enc-banner ${m.boss ? 'boss' : ''}">${m.boss ? '⚠️ 首領來襲！' : B.mode === 'tower' ? '🗼 第 ' + B.floor + ' 層' : B.mode === 'exam' ? '📜 真題試煉開始！' : '⚔️ 野生的怪物出現了！'}<div>${esc(m.name)}</div></div>
-    <div class="mon-box">
-      <div class="mon-name">${m.boss ? '👑 ' : ''}${esc(m.name)}</div>
-      <div class="mon-sprite ${m.boss ? 'boss' : ''}" id="mon">${m.emoji}</div>
-      <div class="bar mon mon-hpbar"><i id="mon-hp" style="width:100%"></i></div>
-      <div class="mon-hp-num" id="mon-hp-num"></div>
+    ${sceneSVG(sceneKind())}
+    <div class="b-head">
+      <button class="btn sm" onclick="flee()">🏃 ${B.mode === 'tower' ? '結算離開' : '撤退'}</button>
+      <div class="b-title">${esc(B.title)}${B.mode === 'tower' ? '・<b class="gold">第 ' + B.floor + ' 層</b>' : ''}</div>
+      <button class="btn sm" id="musicbtn" onclick="toggleMusic()" title="背景音樂開關" aria-label="背景音樂開關">${setting('bgm', true) ? '🎵' : '🔇'}</button>
+      <span class="pill" id="b-count">第 ${B.answered + 1} 題</span>
     </div>
-    <div class="player-box">
-      <div class="avatar">${c.emoji}</div>
-      <div class="pstat">
-        <div class="lbl"><span>❤️ HP</span><span id="p-hp-t"></span></div><div class="bar hp"><i id="p-hp"></i></div>
-        <div class="lbl"><span>🔷 MP</span><span id="p-mp-t"></span></div><div class="bar mp"><i id="p-mp"></i></div>
+    <div class="enc-banner ${m.boss ? 'boss' : ''}">${m.boss ? '⚠️ 首領來襲！' : B.mode === 'tower' ? '🗼 第 ' + B.floor + ' 層' : B.mode === 'exam' ? '📜 真題試煉開始！' : '⚔️ 野生的怪物出現了！'}<div>${esc(m.name)}</div></div>
+    <div class="field">
+      <div class="side me">
+        <div class="player-box plate">
+          <div class="plate-n">${esc(S.name)}<small>Lv.${S.lvl}</small></div>
+          <div class="lbl"><span>HP</span><div class="bar hp"><i id="p-hp"></i></div><span id="p-hp-t"></span></div>
+          <div class="lbl"><span>MP</span><div class="bar mp"><i id="p-mp"></i></div><span id="p-mp-t"></span></div>
+        </div>
+        <div class="stand"><div class="hero ${S.cls}" id="hero"><span>${c.emoji}</span></div></div>
       </div>
       <div class="combo" id="combo"></div>
+      <div class="side foe">
+        <div class="mon-box plate">
+          <div class="plate-n mon-name">${m.boss ? '👑 ' : ''}${esc(m.name)}</div>
+          <div class="bar mon mon-hpbar"><i id="mon-hp" style="width:100%"></i></div>
+          <div class="mon-hp-num" id="mon-hp-num"></div>
+        </div>
+        <div class="stand"><div class="mon-wrap"><div class="mon-sprite ${m.boss ? 'boss' : ''}" id="mon">${m.emoji}</div></div></div>
+      </div>
     </div>
   </div>
-  <div id="qzone"></div>
-  <div class="skills" id="skills"></div>
+  <div class="deck">
+    <div id="qzone"></div>
+    <div class="skills" id="skills"></div>
+  </div>
   `);
+  document.body.classList.add('fight'); if (B.mode === 'exam') document.body.classList.add('noskill'); fitFight();
   updateBars();
 }
+function fitFight() {
+  const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight;
+  document.documentElement.style.setProperty('--vh', Math.round(h) + 'px');
+  document.body.classList.toggle('kb', h < 430);
+  if (document.body.classList.contains('fight')) window.scrollTo(0, 0);
+}
+(window.visualViewport || window).addEventListener('resize', fitFight);
 function updateBars() {
   if (!B) return; const m = B.mon;
   const set = (id, v) => { const e = $(id); if (e) e.style.width = clamp(v, 0, 100) + '%'; };
@@ -1031,12 +1234,13 @@ function renderSkills() {
   const box = $('#skills'); if (!box || !B) return;
   if (B.mode === 'exam') { box.innerHTML = ''; return; }
   const cm = B.ps.costMul;
-  const potions = ['potS', 'potL', 'ether'].map(k => S.items[k] ? `<button class="skill" onclick="useItem('${k}')"><span class="s-emo">${ITEMS[k].emoji}</span>${ITEMS[k].name}<span class="s-cost">×${S.items[k]}</span></button>` : '').join('');
-  box.innerHTML = SKILLS.map(sk => {
-    const cost = Math.round(sk.cost * cm);
-    const dis = B.mp < cost || (B.locked && sk.id !== 'heal') || (sk.id === 'thunder' && B.thunder) || (sk.id === 'cut' && B.q && B.q.cut);
-    return `<button class="skill ${sk.id === 'thunder' && B.thunder ? 'armed' : ''}" ${dis ? 'disabled' : ''} title="${sk.desc}" onclick="useSkill('${sk.id}')"><span class="s-emo">${sk.emoji}</span>${sk.name}<span class="s-cost">${cost} MP</span></button>`;
-  }).join('') + potions;
+  const potions = ['potS', 'potL', 'ether'].filter(k => S.items[k]).map(k => `<button class="skill pot" title="${ITEMS[k].name}：${ITEMS[k].desc}" aria-label="${ITEMS[k].name}" onclick="useItem('${k}')"><span class="s-emo">${ITEMS[k].emoji}</span><span class="s-cost">×${S.items[k]}</span></button>`).join('');
+  const short = { cut: B.q && B.q.type === 'spell' ? '顯示一半字母' : '刪去 2 個錯誤選項', heal: '回復 40% HP', thunder: needAll() ? '下次答對 +8 金幣' : '下次傷害 2.5 倍' };
+  box.innerHTML = SKILLS.map((sk, i) => {
+    const cost = Math.round(sk.cost * cm), poor = B.mp < cost, armed = sk.id === 'thunder' && B.thunder;
+    const dis = poor || (B.locked && sk.id !== 'heal') || armed || (sk.id === 'cut' && B.q && B.q.cut);
+    return `<button class="skill ${armed ? 'armed' : poor ? 'poor' : dis ? '' : 'ready'}" ${dis ? 'disabled' : ''} title="${sk.desc}（快速鍵 ${'QWE'[i]}）" onclick="useSkill('${sk.id}')"><span class="s-emo">${sk.emoji}</span><span class="s-txt"><b>${sk.name}</b><small>${armed ? '蓄力完成！' : short[sk.id]}</small></span><span class="s-cost">${poor ? '還差 ' + (cost - Math.round(B.mp)) : cost} MP</span><kbd>${'QWE'[i]}</kbd></button>`;
+  }).join('') + (potions ? `<div class="pots">${potions}</div>` : '');
 }
 // 填空題選句：初學先用簡單句；答對過之後，多半改考學測原文
 function clozeOf(w) {
@@ -1110,7 +1314,7 @@ function renderQ() {
       <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}" onclick="pickOpt(${i})" style="font-family:inherit"><span class="k">${i + 1}</span>${esc(o.zh)}</button>`).join('')}</div>`;
   } else if (q.type === 'cloze') {
     const e = q.ex || (q.ex = { c: w.cloze, zh: w.clozeZh, src: w.src, sec: '', hide: w.fresh });
-    body = `<div class="q-en"${e.c.length > 170 ? ' style="font-size:1.02em"' : ''}>${esc(e.c).replace('______', '<b style="color:#b04a00">______</b>')}</div>${e.hide ? `<div class="q-hint"><button class="say" style="margin-left:0" onclick="this.outerHTML=this.dataset.h" data-h="${esc('💡 空格提示：' + w.zh + '（' + w.pos + '）')}">💡 看中文提示</button></div>` : `<div class="q-hint">💡 空格提示：${esc(w.zh)}（${esc(w.pos)}）</div>`}
+    body = `<div class="q-en"${e.c.length > 130 ? ' data-long="1"' : ''}>${esc(e.c).replace('______', '<b style="color:#b04a00">______</b>')}</div>${e.hide ? `<div class="q-hint"><button class="say" style="margin-left:0" onclick="this.outerHTML=this.dataset.h" data-h="${esc('💡 空格提示：' + w.zh + '（' + w.pos + '）')}">💡 看中文提示</button></div>` : `<div class="q-hint">💡 空格提示：${esc(w.zh)}（${esc(w.pos)}）</div>`}
       <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}" onclick="pickOpt(${i})"><span class="k">${i + 1}</span>${esc(o.w)}</button>`).join('')}</div>`;
   } else if (q.type === 'exam') {
     body = `<div class="q-en">${esc(w.cloze).replace('______', '<b style="color:#b04a00">______</b>')}</div><div class="q-hint">選出最適當的答案</div>
@@ -1121,7 +1325,8 @@ function renderQ() {
       <div class="letters" id="letters">${maskWord(w.w, false)}</div>
       <div class="spell-row"><input id="spell" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文拼字" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSpell()}"><button class="btn pri" onclick="submitSpell()">送出</button></div>`;
   }
-  $('#qzone').innerHTML = `<div class="q-card"><span class="q-type">${q.type === 'exam' ? '📜 ' + w.y + ' 學測・第 ' + w.n + ' 題' : q.type === 'cloze' && q.ex.src ? exTag(q.ex) : TYPE_LABEL[q.type]}</span> ${q.type === 'exam' ? '' : freqTag(w)}${body}<div id="fb"></div></div>`;
+  $('#qzone').innerHTML = `<div class="q-card"><div class="q-head"><span class="q-type">${q.type === 'exam' ? '📜 ' + w.y + ' 學測・第 ' + w.n + ' 題' : q.type === 'cloze' && q.ex.src ? exTag(q.ex) : TYPE_LABEL[q.type]}</span> ${q.type === 'exam' ? '' : freqTag(w)}</div>${body}<div id="fb"></div></div>`;
+  const qe = $('.q-en'), bl = qe && qe.querySelector('b'); if (bl && qe.scrollHeight > qe.clientHeight) qe.scrollTop = bl.offsetTop - qe.offsetTop - qe.clientHeight / 2;
   if (q.type === 'spell') { setTimeout(() => { sayId(w.id); const i = $('#spell'); if (i) i.focus(); }, 250); }
   else if (q.type === 'reverse' && S.settings.autoSpeak) setTimeout(() => sayId(w.id), 250);
 }
@@ -1163,7 +1368,7 @@ function resolveExam(ok, picked) {
   if (ok) {
     B.correct++; B.combo++; B.maxCombo = Math.max(B.maxCombo, B.combo); S.bestCombo = Math.max(S.bestCombo, B.combo); m.hp -= m.hpUnit;
     const ms = $('#mon'); if (ms) { ms.classList.remove('hit'); void ms.offsetWidth; ms.classList.add('hit'); }
-    floatText('-' + m.hpUnit); sfx('ok'); dailyAdd('correct');
+    fightFx(true); floatText('-' + m.hpUnit); sfx('ok'); dailyAdd('correct');
   } else { B.mistakes++; B.combo = 0; B.wrong.push(w.id); sfx('ng'); }
   if (m.hp <= 0) { const ms = $('#mon'); if (ms) setTimeout(() => ms.classList.add('dead'), 350); }
   if (S.settings.autoSpeak) setTimeout(() => sayId(w.id), 150);
@@ -1192,7 +1397,7 @@ function resolve(ok, picked, typed) {
     dmg = Math.round(dmg);
     if (needAll()) m.hp = B.correctIds.length >= B.base.length ? 0 : m.max * (1 - B.correctIds.length / B.base.length); else m.hp -= dmg;
     const ms = $('#mon'); if (ms) { ms.classList.remove('hit'); void ms.offsetWidth; ms.classList.add('hit'); }
-    floatText((crit ? '暴擊！' : '') + '-' + dmg, crit ? 'crit' : '');
+    fightFx(true, thunder ? 'thunder' : crit ? 'crit' : ''); floatText((crit ? '暴擊！' : '') + '-' + dmg, crit ? 'crit' : '');
     sfx(crit ? 'crit' : 'ok');
     dailyAdd('correct'); if (q.type === 'spell') dailyAdd('spell');
     if (B.mode === 'purify' && S.curse[w.id]) { delete S.curse[w.id]; B.purified.push(w.id); S.purified++; dailyAdd('purify'); line = '🕯️ 詛咒解除！'; }
@@ -1204,7 +1409,7 @@ function resolve(ok, picked, typed) {
     const dmg = Math.max(1, Math.round(m.atk * (1 - B.ps.def) * (0.85 + Math.random() * 0.3)));
     B.hp -= dmg;
     const ar = $('#arena'); if (ar) { ar.classList.remove('flash-red'); void ar.offsetWidth; ar.classList.add('flash-red'); }
-    floatText('-' + dmg + ' HP', 'hurt', document.querySelector('.player-box'));
+    fightFx(false); floatText('-' + dmg + ' HP', 'hurt', document.querySelector('.side.me'));
     sfx('hurt');
     line = m.name + ' 發動反擊！這個字被記進了詛咒之書，稍後會再出現。';
     if (B.hp <= 0 && S.items.feather > 0) { S.items.feather--; B.hp = Math.round(B.maxHp * 0.5); line += '<br>🕊️ 鳳凰羽毛發光了——你復活了！'; toast('🕊️ 鳳凰羽毛：復活！'); }
@@ -1241,7 +1446,7 @@ function useSkill(id) {
     else { let n = 0; document.querySelectorAll('.opt').forEach((b, j) => { if (n < 2 && B.q.opts[j].id !== B.q.w.id) { b.disabled = true; b.classList.add('cut'); n++; } }); }
   } else if (id === 'heal') {
     if (B.hp >= B.maxHp) return toast('HP 已經是滿的了');
-    const v = Math.round(B.maxHp * 0.4); B.hp = Math.min(B.maxHp, B.hp + v); floatText('+' + v, 'heal', document.querySelector('.player-box'));
+    const v = Math.round(B.maxHp * 0.4); B.hp = Math.min(B.maxHp, B.hp + v); floatText('+' + v, 'heal', document.querySelector('.side.me'));
   } else if (id === 'thunder') {
     if (B.locked || B.thunder) return; B.thunder = true; toast('⚡ 雷霆蓄力完成！' + (needAll() ? '下一次答對多得 8 金幣' : '下一次答對造成 2.5 倍傷害'));
   }
@@ -1249,7 +1454,7 @@ function useSkill(id) {
 }
 function useItem(k) {
   if (!B || !S.items[k]) return; const it = ITEMS[k];
-  if (it.kind === 'hp') { if (B.hp >= B.maxHp) return toast('HP 已經是滿的了'); B.hp = Math.min(B.maxHp, B.hp + it.v); floatText('+' + it.v, 'heal', document.querySelector('.player-box')); }
+  if (it.kind === 'hp') { if (B.hp >= B.maxHp) return toast('HP 已經是滿的了'); B.hp = Math.min(B.maxHp, B.hp + it.v); floatText('+' + it.v, 'heal', document.querySelector('.side.me')); }
   if (it.kind === 'mp') { if (B.mp >= B.maxMp) return toast('MP 已經是滿的了'); B.mp = Math.min(B.maxMp, B.mp + it.v); }
   S.items[k]--; sfx('skill'); updateBars();
 }
@@ -1589,6 +1794,7 @@ function openReport() {
 
 // ==================== 鍵盤快捷鍵 ====================
 document.addEventListener('keydown', e => {
+  if (B && !B.over && B.mode !== 'exam' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && $('#modal').classList.contains('hidden') && $('#dlg').classList.contains('hidden')) { const k = 'qwe'.indexOf(e.key.toLowerCase()); if (e.key.length === 1 && k >= 0) { const b = document.querySelectorAll('#skills > .skill')[k]; if (b && !b.disabled) b.click(); return; } }
   if (DLG && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sfx('click'); return nextDlg(); }
   if (!B) return;
   if (e.target && e.target.id === 'spell') return;
