@@ -391,6 +391,54 @@ body.fight #app{max-width:none;height:var(--vh,100vh);padding:0;display:flex;fle
 }
 @media (prefers-reduced-motion:reduce){.motes{display:none}.hero span,.fight .mon-sprite{animation:none}}
 .noskill .fb>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 12px}
+/*MAP59*/
+/* 方格路線地圖 */
+.rt-head{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
+.rt-head b{font-size:1.1em}.rt-head .mut{margin-left:auto;font-size:.88em}
+.rt-chaps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:.88em}
+.rt-chaps button{min-width:36px;height:34px;padding:0 6px;border-radius:4px;background:transparent;border:1px solid #56649e;color:var(--txt);font-weight:700}
+.rt-chaps button.done{border-color:#4caf50;color:#8fe39a}
+.rt-chaps button.on{background:var(--gold);border-color:var(--gold);color:#2b1d00}
+.rt-chaps button.lock{border-color:#333c60;color:#69729c}
+.route-box{background:#0b0f1e;border:1px solid var(--line);border-radius:10px;padding:22px 14px;overflow:hidden}
+.route{--w:78px;--h:46px;--gx:30px;--gy:24px;display:grid;grid-template-columns:repeat(6,var(--w));grid-auto-rows:var(--h);gap:var(--gy) var(--gx);justify-content:center}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;background:#0b0f1e;border:2px solid #56649e;border-radius:3px;color:var(--txt);font-size:1em;line-height:1}
+.cell small{font-size:.68em;color:var(--gold);letter-spacing:-1px;white-space:nowrap}
+.cell span{font-size:1.35em}
+.cell::after{content:"";position:absolute;background:#56649e;pointer-events:none}
+.cell.to-r::after{left:calc(100% + 2px);top:50%;width:var(--gx);height:2px;margin-top:-1px}
+.cell.to-l::after{right:calc(100% + 2px);top:50%;width:var(--gx);height:2px;margin-top:-1px}
+.cell.to-d::after{top:calc(100% + 2px);left:50%;height:var(--gy);width:2px;margin-left:-1px}
+.cell.to-u::after{bottom:calc(100% + 2px);left:50%;height:var(--gy);width:2px;margin-left:-1px}
+.cell.clear{border-color:#4caf50;color:#8fe39a}.cell.clear::after{background:#4caf50}
+.cell.cur{background:#4caf50;border-color:#d9ffdc;box-shadow:0 0 0 5px rgba(76,175,80,.22);color:#fff}
+.cell.cur small{color:#fff;letter-spacing:0}
+.cell.lock{border-color:#8a5a2a;color:#c08a4e;opacity:1;cursor:not-allowed}
+.cell.boss.lock{border:4px double #8f74d6}.cell.boss.lock span{filter:saturate(.5) brightness(.8)}
+.cell.boss.cur{border-color:#ff5a52}
+.cell.exit.lock{border-color:#444d74;border-style:dashed;color:#69729c}.cell.exit.lock small{color:#69729c}
+.cell.exit.open{border-color:var(--gold);color:var(--gold)}
+.cell small{letter-spacing:0}
+.cell:hover:not(:disabled),.cell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rt-go{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.rt-go .mut{font-size:.85em}.rt-mon{font-size:2em;line-height:1}
+/* 世界地圖 */
+.wroute{--gx:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px var(--gx);padding:12px;background:#0b0f1e;border:1px solid var(--line);border-radius:10px}
+.wcell{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;background:#0b0f1e;border:2px solid #56649e;border-radius:3px;color:var(--txt);min-width:0}
+.wcell .w-emo{grid-row:1/3;font-size:1.6em;line-height:1}
+.wcell b{font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wcell small{font-size:.74em;color:var(--mut);white-space:nowrap}
+.wcell .bar{grid-column:1/3;height:5px;margin-top:6px}
+.wcell.clear{border-color:#4caf50}.wcell.cur{border-color:#7ee787;background:#17361f;box-shadow:0 0 0 4px rgba(76,175,80,.2)}
+.wcell:hover,.wcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (min-width:761px){.wcell:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:var(--gx);height:2px;background:#56649e}}
+@media (max-width:760px){
+  .route-box{padding:18px 6px}
+  .route{--w:calc((100vw - 114px)/6);--h:46px;--gx:14px;--gy:22px}
+  .cell{flex-direction:column;gap:2px}.cell small{font-size:.6em}.cell span{font-size:1.2em}
+  .wroute{grid-template-columns:1fr 1fr;--gx:10px;gap:10px;padding:10px}
+  .rt-head .mut{margin-left:0}
+}
+#app:has(.route-box){padding-bottom:10px}
 
 </style>
 </head>
@@ -1012,14 +1060,13 @@ function screenHub(musicDelay) {
     ${g ? `<button class="btn pri" onclick="openStage('${g.reg.id}',${g.ch},${g.st})">⚔️ 出擊</button>` : ''}
   </div>
   <div class="section-h">🗺️ 世界地圖</div>
-  <div class="regions">
+  <div class="wroute">
     ${REGIONS.map(reg => {
       const L = regionLearned(reg), T = reg.words.length; const cd = regionChaptersDone(reg), cn = chapterCount(reg);
-      return `<button class="region" style="background:${reg.bg}" onclick="screenRegion('${reg.id}')">
-        <span class="tag">${reg.pack ? '擴充包' : 'Level ' + reg.lvl}</span>
-        <div class="r-emo">${reg.emoji}</div><div class="r-name">${esc(reg.name)}</div><div class="r-sub">${esc(reg.sub)}</div>
-        <div class="r-sub">章節 ${cd}/${cn}・已收服 ${L}/${T} 字</div>
-        <div class="bar exp"><i style="width:${T ? Math.round(L / T * 100) : 0}%"></i></div>
+      const here = g && g.reg === reg;
+      return `<button class="wcell ${here ? 'cur' : ''} ${cn && cd === cn ? 'clear' : ''}" onclick="screenRegion('${reg.id}')" title="${esc(reg.sub)}">
+        <span class="w-emo">${reg.emoji}</span><b>${esc(reg.name)}</b><small>${reg.pack ? '擴充包' : 'Level ' + reg.lvl}・${cd}/${cn} 章</small>
+        <span class="bar exp"><i style="width:${T ? Math.round(L / T * 100) : 0}%"></i></span>
       </button>`;
     }).join('')}
   </div>
@@ -1057,6 +1104,16 @@ function replayStory() {
 
 // ==================== 區域地圖 ====================
 let viewCh = {};
+// 路線座標 [欄, 列]：一般章節走固定彎路；關卡較多的章節改走蛇形
+const ROUTE = [[0, 1], [1, 1], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [4, 2], [4, 1], [5, 1], [5, 0]];
+function routeCells(n) {
+  if (n <= ROUTE.length) return ROUTE.slice(0, n);
+  return Array.from({ length: n }, (_, i) => { const r = Math.floor(i / 6), c = i % 6; return [r % 2 ? 5 - c : c, r]; });
+}
+function stageMon(reg, ch, st) {
+  if (st === stageCount(reg, ch) - 1) return isFinalBoss(reg, ch) ? reg.finalBoss : reg.bosses[ch % reg.bosses.length];
+  return reg.mobs[(ch * 3 + st) % reg.mobs.length];
+}
 function screenRegion(rid, ch) {
   const reg = REGION_BY_ID[rid]; if (!reg) return screenHub();
   if (!S.seen['intro_' + rid]) {
@@ -1067,32 +1124,35 @@ function screenRegion(rid, ch) {
   if (ch == null) { ch = viewCh[rid]; if (ch == null) { ch = 0; while (ch < n - 1 && chapterDone(rid, ch)) ch++; } }
   viewCh[rid] = ch; bgmPlay('hub');
   const sc = stageCount(reg, ch);
+  const cells = routeCells(sc + 1), last = ch === n - 1, done = chapterDone(rid, ch);
+  let cur = -1; for (let st = 0; st < sc; st++) if (stageUnlocked(rid, ch, st) && !stageStars(rid, ch, st)) { cur = st; break; }
+  const place = i => {
+    const [c, r] = cells[i], nx = cells[i + 1];
+    return { css: `grid-column:${c + 1};grid-row:${r + 1}`, dir: !nx ? '' : nx[0] > c ? 'to-r' : nx[0] < c ? 'to-l' : nx[1] > r ? 'to-d' : 'to-u' };
+  };
   let nodes = '';
   for (let st = 0; st < sc; st++) {
-    const stars = stageStars(rid, ch, st), open = stageUnlocked(rid, ch, st), boss = st === sc - 1;
-    const pos = ['center', 'flex-start', 'center', 'flex-end'][st % 4];
-    nodes += `<div class="node-row" style="justify-content:${pos};padding:0 12%">
-      <button class="node ${boss ? 'boss' : ''} ${stars ? 'clear' : open ? 'open' : ''}" ${open ? '' : 'disabled'} onclick="openStage('${rid}',${ch},${st})">
-        ${boss ? (isFinalBoss(reg, ch) ? reg.finalBoss[1] : '👑') : (open || stars ? (st + 1) : '🔒')}
-        <span class="stars">${stars ? '⭐'.repeat(stars) : boss ? '<span class="nlab">BOSS</span>' : ''}</span>
-      </button></div>`;
+    const stars = stageStars(rid, ch, st), open = stageUnlocked(rid, ch, st), boss = st === sc - 1, p = place(st);
+    const state = stars ? 'clear' : st === cur ? 'cur' : 'lock';
+    const label = `第 ${st + 1} 關${boss ? '（首領）' : ''}：${stars ? '已過關 ' + stars + ' 星，可重玩' : open ? '點擊挑戰' : '未解鎖'}`;
+    nodes += `<button class="cell ${p.dir} ${state} ${boss ? 'boss' : ''}" style="${p.css}" title="${label}" aria-label="${label}" ${open ? '' : 'disabled'} onclick="openStage('${rid}',${ch},${st})">${st === cur ? '<span class="me">' + CLASSES[S.cls].emoji + '</span>' : boss ? '<span>' + (isFinalBoss(reg, ch) ? reg.finalBoss[1] : '💀') + '</span>' : '<b>' + (st + 1) + '</b>'}${stars ? '<small>' + '★'.repeat(stars) + '</small>' : boss && st === cur ? '<small>首領</small>' : ''}</button>`;
   }
+  const ep = place(sc);
+  nodes += `<button class="cell exit ${done ? 'open' : 'lock'}" style="${ep.css}" ${done ? '' : 'disabled'} title="${last ? '區域終點' : '前往第 ' + (ch + 2) + ' 章'}" onclick="${last ? 'screenHub()' : `screenRegion('${rid}',${ch + 1})`}">${last ? '🏁' : '<b>➜</b><small>' + (ch + 2) + ' 章</small>'}</button>`;
   const words = chapterWords(reg, ch); const L = words.filter(id => S.words[id] && S.words[id].c > 0).length;
+  const mon = cur >= 0 ? stageMon(reg, ch, cur) : null;
   setScreen(`
   ${topbar()}
-  <div class="row" style="margin-bottom:8px"><button class="btn sm" onclick="screenHub()">← 世界地圖</button>
-    <div class="grow"><b style="font-size:1.15em">${reg.emoji} ${esc(reg.name)}</b> <span class="mut">${esc(reg.sub)}</span></div></div>
-  <div class="chap-tabs">
-    ${Array.from({ length: n }, (_, c) => { const u = chapterUnlocked(rid, c), d = chapterDone(rid, c); return `<button class="chap ${c === ch ? 'on' : ''} ${d ? 'done' : ''} ${u ? '' : 'lock'}" onclick="${u ? `screenRegion('${rid}',${c})` : `toast('🔒 先打倒第 ${c} 章的首領才能進入')`}">${u ? '' : '🔒'}第 ${c + 1} 章<div class="mut" style="font-size:.75em">${d ? '✅ 已解放' : chapterWords(reg, c).length + ' 字'}</div></button>`; }).join('')}
+  <div class="rt-head"><button class="btn sm" onclick="screenHub()">← 世界地圖</button>
+    <b>${reg.emoji} ${esc(reg.name)}</b><span class="mut">第 ${ch + 1} 章・已收服 ${L}/${words.length}</span></div>
+  <div class="rt-chaps" aria-label="選擇章節"><span class="mut">章節</span>
+    ${Array.from({ length: n }, (_, c) => { const u = chapterUnlocked(rid, c), d = chapterDone(rid, c); return `<button class="${c === ch ? 'on' : ''} ${d ? 'done' : ''} ${u ? '' : 'lock'}" title="第 ${c + 1} 章${d ? '（已解放）' : u ? '' : '（未解鎖）'}" aria-label="第 ${c + 1} 章" onclick="${u ? `screenRegion('${rid}',${c})` : `toast('🔒 先打倒第 ${c} 章的首領才能進入')`}">${c + 1}</button>`; }).join('')}
   </div>
-  <div class="map" style="background:${reg.bg}">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px;padding:0 6px">
-      <span class="pill">第 ${ch + 1} 章・${words[0] ? esc(WORDS[words[0]].w) : ''} ~ ${words.length ? esc(WORDS[words[words.length - 1]].w) : ''}</span>
-      <span class="pill">已收服 ${L}/${words.length}</span>
-    </div>
-    <div class="path">${nodes}</div>
+  <div class="route-box"><div class="route">${nodes}</div></div>
+  <div class="rt-go">
+    ${mon ? `<span class="rt-mon">${mon[1]}</span><div class="grow"><b>第 ${cur + 1} 關${cur === sc - 1 ? '・首領' : ''}　${esc(mon[0])}</b><div class="mut">${stageWords(reg, ch, cur).length} 個字${cur === sc - 1 ? '＋複習字' : ''}，全部答對就過關</div></div><button class="btn pri" onclick="openStage('${rid}',${ch},${cur})">⚔️ 出擊</button>`
+      : `<span class="rt-mon">🎉</span><div class="grow"><b>第 ${ch + 1} 章已解放</b><div class="mut">點任一格可以重玩拿 ★★★</div></div><button class="btn pri" onclick="${last ? 'screenHub()' : `screenRegion('${rid}',${ch + 1})`}">${last ? '🗺️ 世界地圖' : '前往第 ' + (ch + 2) + ' 章'}</button>`}
   </div>
-  <p class="mut" style="text-align:center;margin-top:10px">每關 ${STAGE_SIZE} 個字・每個字都答對才過關・最後一關是首領（含複習字）・零失誤可拿 ⭐⭐⭐</p>
   `);
 }
 function isFinalBoss(reg, ch) { return reg.finalBoss && ch === chapterCount(reg) - 1; }
